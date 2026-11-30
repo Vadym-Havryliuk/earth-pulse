@@ -28,14 +28,34 @@ const MapPage = ({quake}: MapePageProps) => {
             />
             <div className="map-page__main-content">
                 <div className="map-page__map">
-                    <div className="map-page__map-image"></div>
+                    <div className="map-page__map-image">
+                        <div className="map-page__land land-na1"></div>
+                        <div className="map-page__land land-na2"></div>
+                        <div className="map-page__land land-na3"></div>
+                        <div className="map-page__land land-na4"></div>
+                        <div className="map-page__land land-sa1"></div>
+                        <div className="map-page__land land-sa2"></div>
+                        <div className="map-page__land land-sa3"></div>
+                        <div className="map-page__land land-ea1"></div>
+                        <div className="map-page__land land-ea2"></div>
+                        <div className="map-page__land land-ea3"></div>
+                        <div className="map-page__land land-ea4"></div>
+                        <div className="map-page__land land-ea5"></div>
+                        <div className="map-page__land land-ea6"></div>
+                        <div className="map-page__land land-asia1"></div>
+                        <div className="map-page__land land-asia2"></div>
+                        <div className="map-page__land land-asia3"></div>
+                        <div className="map-page__land land-asia4"></div>
+                        <div className="map-page__land land-au1"></div>
+                        <div className="map-page__land land-au2"></div>
+                    </div>
                 </div>
                 <div className="map-page__events">
                     <h2 className="map-page__events-heading">Події (12)</h2>
                     <div className="main-page__events-wrapper">
                         {
                             quake.map(item => (
-                                <Link className="main-page__item" to={`/event/${item.id}`}>
+                                <Link className="main-page__item" to={`/events/${item.id}`}>
                                     <span className="main-page__badge">M {item.magnitude}</span>
                                     <span className="main-page__sp">
                                         <b>{item.region}</b><br/>

@@ -9,10 +9,11 @@ import ArchivePage from "../Pages/ArchivePage/ArchivePage";
 import LearnPage from "../Pages/LearnPage/LearnPage";
 import DataPage from "../Pages/DataPage/DataPage";
 import EventPage from "../Pages/EventPage/EventPage";
+import RegionPage from "../Pages/RegionPage/RegionPage";
 
 import './App.css';
 
-type QuakeData = { 
+export type QuakeData = { 
 	id: number, 
 	magnitude: number, 
 	deep: number, 
@@ -92,7 +93,8 @@ function App() {
 				<Route path="/archive" element={<ArchivePage/>} />
 				<Route path="/learn" element={<LearnPage/>} />
 				<Route path="/data" element={<DataPage/>} />
-				<Route path="/event/:id" element={<EventPage quake={quake}/>} />
+				<Route path="/events/:event" element={<EventPage quake={quake}/>} />
+				<Route path="/region/:name" element={<RegionPage/>} />
 			</Routes>
 		</>
 	)

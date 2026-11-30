@@ -53,6 +53,39 @@
     padding: 18px;
 }
 
+.map-page__map-image {
+    position: relative; 
+    width: 100%;
+    aspect-ratio: 2 / 1;     
+    background-color: #efe9e2;
+    border-radius: 12px;
+}
+
+.map-page__land {
+  position: absolute;
+  background: #ddd2c6;
+}
+
+.land-na1 { left: 13.62%; top: 39.94%; width: 12.95%; height: 18.40%; transform: rotate(40.08deg) skewX(-8.29deg); }
+.land-na2 { left: 14.37%; top: 15.61%; width: 13.35%; height: 23.14%; transform: rotate(-32.36deg) skewX(23.97deg); }
+.land-na3 { left: 8.64%; top: 15.73%; width: 15.73%; height: 27.75%; transform: rotate(-11.32deg) skewX(19.65deg); }
+.land-na4 { left: 19.60%; top: 25.43%; width: 10.84%; height: 24.28%; transform: rotate(9.10deg) skewX(-3.00deg); }
+.land-sa1 { left: 26.64%; top: 66.48%; width: 4.17%; height: 16.21%; transform: rotate(-10.38deg) skewX(-9.94deg); }
+.land-sa2 { left: 28.75%; top: 77.52%; width: 8.40%; height: 14.75%; transform: rotate(-40.60deg) skewX(-9.68deg); }
+.land-sa3 { left: 27.37%; top: 66.92%; width: 9.16%; height: 18.03%; transform: rotate(16.69deg) skewX(29.24deg); }
+.land-ea1 { left: 54.55%; top: 42.91%; width: 6.67%; height: 26.94%; transform: rotate(-9.52deg) skewX(24.85deg); }
+.land-ea2 { left: 49.96%; top: 17.97%; width: 12.37%; height: 30.99%; transform: rotate(-8.13deg) skewX(5.83deg); }
+.land-ea3 { left: 49.40%; top: 30.90%; width: 8.01%; height: 15.36%; transform: rotate(13.96deg) skewX(22.08deg); }
+.land-ea4 { left: 57.66%; top: 24.02%; width: 8.34%; height: 21.33%; transform: rotate(38.59deg) skewX(20.12deg); }
+.land-ea5 { left: 58.08%; top: 46.47%; width: 7.25%; height: 19.66%; transform: rotate(2.05deg) skewX(33.05deg); }
+.land-ea6 { left: 56.36%; top: 45.79%; width: 8.58%; height: 28.93%; transform: rotate(-36.92deg) skewX(0.93deg); }
+.land-asia1 { left: 76.88%; top: 31.91%; width: 9.97%; height: 22.21%; transform: rotate(60.47deg) skewX(-21.40deg); }
+.land-asia2 { left: 75.04%; top: 15.63%; width: 19.40%; height: 11.70%; transform: rotate(-1.91deg) skewX(18.10deg); }
+.land-asia3 { left: 71.06%; top: 16.16%; width: 15.70%; height: 20.36%; transform: rotate(-1.37deg) skewX(27.24deg); }
+.land-asia4 { left: 83.98%; top: 23.81%; width: 11.95%; height: 20.38%; transform: rotate(-51.33deg) skewX(-6.67deg); }
+.land-au1 { left: 88.43%; top: 72.31%; width: 8.75%; height: 17.30%; transform: rotate(-10.71deg) skewX(6.99deg); }
+.land-au2 { left: 84.10%; top: 76.70%; width: 10.88%; height: 10.19%; transform: rotate(53.98deg) skewX(-31.26deg); }
+
 .map-page__events-heading {
     font-size: 18px;
     font-weight: 700;
