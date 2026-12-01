@@ -1,18 +1,40 @@
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 
 import type { MapePageProps } from '../../App/App';
 
 import './MapPage.css';
 
-const MapPage = ({quake}: MapePageProps) => {
+const MapPage = ({quake, timeAgo, getDepth, getMagnitude, getColorBadge}: MapePageProps) => {
+    const [filter, setFilter] = useState('7 days');
+
+    const chooseFilter = (e: React.MouseEvent<HTMLButtonElement>): void => {
+        const time: string | undefined = e.currentTarget.dataset.time;
+
+        if (time) setFilter(time);
+    }
+
+    const active24: string | null = filter === '24 hours' ? 'active' : null;
+    const active7: string | null = filter === '7 days' ? 'active' : null;
+    const active30: string | null = filter === '30 days' ? 'active' : null;
+
     return (
         <div className="map-page page">
             <h1 className="map-page__heading heading">Live-карта подій</h1>
             <p className="map-page__description description">Землетруси за обраний період. Натисніть подію, щоб відкрити деталі. Дані умовні.</p>
             <div className="map-page__buttons">
-                <button className="map-page__button">24 години</button>
-                <button className="map-page__button active">7 днів</button>
-                <button className="map-page__button">30 днів</button>
+                <button 
+                    onClick={e => chooseFilter(e)} 
+                    className={`map-page__button ${active24}`} 
+                    data-time="24 hours">24 години</button>
+                <button 
+                    onClick={e => chooseFilter(e)} 
+                    className={`map-page__button ${active7}`} 
+                    data-time="7 days">7 днів</button>
+                <button 
+                    onClick={e => chooseFilter(e)} 
+                    className={`map-page__button ${active30}`} 
+                    data-time="30 days">30 днів</button>
             </div>
             <label htmlFor="magnitude" className="map-page__label">
                 Мінімальна магнітуда: <b id="mv">M 4.0</b>
@@ -51,18 +73,22 @@ const MapPage = ({quake}: MapePageProps) => {
                     </div>
                 </div>
                 <div className="map-page__events">
-                    <h2 className="map-page__events-heading">Події (12)</h2>
+                    <h2 className="map-page__events-heading">Події ({quake.length})</h2>
                     <div className="main-page__events-wrapper">
                         {
-                            quake.map(item => (
-                                <Link className="main-page__item" to={`/events/${item.id}`}>
-                                    <span className="main-page__badge">M {item.magnitude}</span>
-                                    <span className="main-page__sp">
-                                        <b>{item.region}</b><br/>
-                                        <span className="main-page__mute">глибина {item.deep} км · {item.time} тому</span>
-                                    </span>
-                                </Link>
-                            ))
+                            quake.map(item => {
+                                return (
+                                    <Link className="main-page__item" to={`/events/${item.id}`}>
+                                        <span className={`main-page__badge ${getColorBadge(Number(item.magnitude))}`}>
+                                            {getMagnitude(item)}
+                                        </span>
+                                        <span className="main-page__sp">
+                                            <b>{item.place}</b><br/>
+                                            <span className="main-page__mute">{getDepth(item)} · {timeAgo(item.time)}</span>
+                                        </span>
+                                    </Link>
+                                )
+                            }).filter((item, i) => i < 7)
                         }
                     </div>
                 </div>

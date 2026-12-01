@@ -1,4 +1,5 @@
 import { Routes, Route} from "react-router-dom";
+import { useState, useEffect } from 'react';
 
 import Header from '../Header/Header';
 import MapPage from "../Pages/MapPage/MapPage";
@@ -10,90 +11,81 @@ import LearnPage from "../Pages/LearnPage/LearnPage";
 import DataPage from "../Pages/DataPage/DataPage";
 import EventPage from "../Pages/EventPage/EventPage";
 import RegionPage from "../Pages/RegionPage/RegionPage";
+import type { QuakeEvent } from "../Services/Service";
+import Events from "../Services/Service";
 
 import './App.css';
 
-export type QuakeData = { 
-	id: number, 
-	magnitude: number, 
-	deep: number, 
-	time: string,
-	region: string
-};
-
 export type MapePageProps = {
-	quake: QuakeData[]
+	quake: QuakeEvent[],
+	timeAgo: (date: Date) => string,
+	getDepth: (item: QuakeEvent) => string,
+	getMagnitude: (item: QuakeEvent) => string,
+	getColorBadge: (magnitude: number) => string | undefined
 };
 
 export type EventPageProps = {
-	quake: QuakeData[]
+	quake: QuakeEvent[]
 };
 
+const { getEvents } = new Events();
+
 function App() {
-	const quake: QuakeData[] = [
-		{
-			id: 1, 
-			magnitude: 5.8,
-			deep: 35,
-			time: '12 хв',
-			region: 'Японія'
-		},
-		{
-			id: 2, 
-			magnitude: 4.9,
-			deep: 62,
-			time: '36 хв',
-			region: 'Чилі'
-		},
-		{
-			id: 3, 
-			magnitude: 6.1,
-			deep: 28,
-			time: '1 год',
-			region: 'Індонезія'
-		},
-		{
-			id: 4, 
-			magnitude: 4.4,
-			deep: 10,
-			time: '2 год',
-			region: 'Туреччина'
-		},
-		{
-			id: 5, 
-			magnitude: 5.2,
-			deep: 48,
-			time: '3 год',
-			region: 'Нова Зеландія'
-		},
-		{
-			id: 6, 
-			magnitude: 4.7,
-			deep: 20,
-			time: '5 год',
-			region: 'Аляска'
-		},
-		{
-			id: 7, 
-			magnitude: 5.5,
-			deep: 70,
-			time: '9 год',
-			region: 'Японія'
-		}
-	];
+	const [events, setEvents] = useState<QuakeEvent[]>([]);
+
+	useEffect(() => {
+		getEvents().then((list: QuakeEvent[]): void => setEvents(list));
+	}, []);
+
+	const timeAgo = (date: Date): string => {
+		const minutes = Math.floor((Date.now() - date.getTime()) / 1000 / 60);
+
+		if (minutes < 1) return "щойно";
+		if (minutes < 60) return `${minutes} хв тому`;
+
+		const hours = Math.floor(minutes / 60);
+
+		if (hours < 24) return `${hours} год тому`;
+
+		const days = Math.floor(hours / 24);
+
+		return `${days} дн тому`;
+	}
+
+	const getDepth = (item: QuakeEvent): string => {
+		const depth: string = `глибина ${Math.round(item.depth)} км`;
+		return depth;
+	}
+
+	const getMagnitude = (item: QuakeEvent): string => {
+		const magnitude: string = `M ${Number(item.magnitude).toFixed(1)}`;
+		return magnitude;
+	}
+
+	const getColorBadge = (magnitude: number): string | undefined => {
+		if (magnitude >= 6) return 'badge-4';
+		if (magnitude < 6 && magnitude >= 5) return 'badge-3';
+		if (magnitude < 5 && magnitude >= 4) return 'badge-2';
+		if (magnitude < 4 && magnitude >= 2) return 'badge-1';
+	}
 
 	return (
 		<>
 			<Header/>
 			<Routes>
-				<Route path="/" element={<MapPage quake={quake}/>} />
+				<Route path="/" element={<MapPage 
+					quake={events} 
+					timeAgo={timeAgo}
+					getDepth={getDepth}
+					getMagnitude={getMagnitude}
+					getColorBadge={getColorBadge}/>} />
 				<Route path="/timeline" element={<TimelinePage/>} />
 				<Route path="/compare" element={<ComparePage/>} />
 				<Route path="/alerts" element={<AlertsPage/>} />
 				<Route path="/archive" element={<ArchivePage/>} />
 				<Route path="/learn" element={<LearnPage/>} />
 				<Route path="/data" element={<DataPage/>} />
-				<Route path="/events/:event" element={<EventPage quake={quake}/>} />
+				<Route path="/events/:event" element={<EventPage quake={events}/>} />
 				<Route path="/region/:name" element={<RegionPage/>} />
 			</Routes>
 		</>
