@@ -2,11 +2,13 @@ import { Link } from 'react-router-dom';
 import { useState } from 'react';
 
 import type { MapePageProps } from '../../App/App';
+import type { QuakeEvent } from '../../Servers/Server';
 
 import './MapPage.css';
 
 const MapPage = ({quake, timeAgo, getDepth, getMagnitude, getColorBadge}: MapePageProps) => {
-    const [filter, setFilter] = useState('7 days');
+    const [filter, setFilter] = useState<string>('7 days');
+    const [minMagnitude, setMinMagnitude] = useState<number>(4);
 
     const chooseFilter = (e: React.MouseEvent<HTMLButtonElement>): void => {
         const time: string | undefined = e.currentTarget.dataset.time;
@@ -14,9 +16,44 @@ const MapPage = ({quake, timeAgo, getDepth, getMagnitude, getColorBadge}: MapePa
         if (time) setFilter(time);
     }
 
+    const changeRange = (e: React.ChangeEvent<HTMLInputElement>): void => {
+        setMinMagnitude(Number(e.currentTarget.value));
+    }
+
     const active24: string | null = filter === '24 hours' ? 'active' : null;
     const active7: string | null = filter === '7 days' ? 'active' : null;
     const active30: string | null = filter === '30 days' ? 'active' : null;
+
+    const quakeEvents: QuakeEvent[] = quake.filter(item => {
+        const hours: number = Math.floor((Date.now() - item.time.getTime()) / 1000 / 60 / 60);
+        const days: number = Math.floor(hours / 24);
+
+        if (filter === '24 hours') return hours <= 24;
+        if (filter === '7 days') return days <= 7;
+        if (filter === '30 days') return days <= 30;
+    });
+
+    const rangeEvents: QuakeEvent[] = quakeEvents.filter(item => {
+        const value: number = Number(item.magnitude.toFixed(1));
+
+        return value >= minMagnitude;
+    })
+
+    const visibleEvents: QuakeEvent[] = rangeEvents.filter((item, i) => i < 7);
+
+    const eventElements: React.JSX.Element[] = visibleEvents.map(item => {
+        return (
+            <Link className="main-page__item" to={`/events/${item.id}`}>
+                <span className={`main-page__badge ${getColorBadge(Number(item.magnitude))}`}>
+                    {getMagnitude(item)}
+                </span>
+                <span className="main-page__sp">
+                    <b>{item.place}</b><br/>
+                    <span className="main-page__mute">{getDepth(item)} · {timeAgo(item.time)}</span>
+                </span>
+            </Link>
+        )
+    });
 
     return (
         <div className="map-page page">
@@ -37,7 +74,9 @@ const MapPage = ({quake, timeAgo, getDepth, getMagnitude, getColorBadge}: MapePa
                     data-time="30 days">30 днів</button>
             </div>
             <label htmlFor="magnitude" className="map-page__label">
-                Мінімальна магнітуда: <b id="mv">M 4.0</b>
+                Мінімальна магнітуда: <b id="mv">
+                    M {minMagnitude % 1 === 0 ? `${minMagnitude}.0` : minMagnitude}
+                </b>
             </label>
             <input
                 className="map-page__range"
@@ -46,7 +85,8 @@ const MapPage = ({quake, timeAgo, getDepth, getMagnitude, getColorBadge}: MapePa
                 min="0"
                 max="7"
                 step="0.5"
-                value="4"
+                value={minMagnitude}
+                onChange={e => changeRange(e)}
             />
             <div className="map-page__main-content">
                 <div className="map-page__map">
@@ -73,23 +113,9 @@ const MapPage = ({quake, timeAgo, getDepth, getMagnitude, getColorBadge}: MapePa
                     </div>
                 </div>
                 <div className="map-page__events">
-                    <h2 className="map-page__events-heading">Події ({quake.length})</h2>
+                    <h2 className="map-page__events-heading">Події ({rangeEvents.length})</h2>
                     <div className="main-page__events-wrapper">
-                        {
-                            quake.map(item => {
-                                return (
-                                    <Link className="main-page__item" to={`/events/${item.id}`}>
-                                        <span className={`main-page__badge ${getColorBadge(Number(item.magnitude))}`}>
-                                            {getMagnitude(item)}
-                                        </span>
-                                        <span className="main-page__sp">
-                                            <b>{item.place}</b><br/>
-                                            <span className="main-page__mute">{getDepth(item)} · {timeAgo(item.time)}</span>
-                                        </span>
-                                    </Link>
-                                )
-                            }).filter((item, i) => i < 7)
-                        }
+                        {eventElements}
                     </div>
                 </div>
             </div>

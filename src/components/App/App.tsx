@@ -11,8 +11,8 @@ import LearnPage from "../Pages/LearnPage/LearnPage";
 import DataPage from "../Pages/DataPage/DataPage";
 import EventPage from "../Pages/EventPage/EventPage";
 import RegionPage from "../Pages/RegionPage/RegionPage";
-import type { QuakeEvent } from "../Services/Service";
-import Events from "../Services/Service";
+import type { QuakeEvent } from "../Servers/Server";
+import Events from "../Servers/Server";
 
 import './App.css';
 
@@ -21,12 +21,21 @@ export type MapePageProps = {
 	timeAgo: (date: Date) => string,
 	getDepth: (item: QuakeEvent) => string,
 	getMagnitude: (item: QuakeEvent) => string,
-	getColorBadge: (magnitude: number) => string | undefined
+	getColorBadge: (magnitude: number) => string | undefined,
+	chooseFilter: (e: React.MouseEvent<HTMLButtonElement>) => void 
 };
 
 export type EventPageProps = {
 	quake: QuakeEvent[]
 };
+
+export type TimelinePageProps = {
+	quake: QuakeEvent[]
+}
+
+export type ComparePageProps = {
+	quake: QuakeEvent[]
+}
 
 const { getEvents } = new Events();
 
@@ -38,16 +47,16 @@ function App() {
 	}, []);
 
 	const timeAgo = (date: Date): string => {
-		const minutes = Math.floor((Date.now() - date.getTime()) / 1000 / 60);
+		const minutes: number = Math.floor((Date.now() - date.getTime()) / 1000 / 60);
 
 		if (minutes < 1) return "щойно";
 		if (minutes < 60) return `${minutes} хв тому`;
 
-		const hours = Math.floor(minutes / 60);
+		const hours: number = Math.floor(minutes / 60);
 
 		if (hours < 24) return `${hours} год тому`;
 
-		const days = Math.floor(hours / 24);
+		const days: number = Math.floor(hours / 24);
 
 		return `${days} дн тому`;
 	}
@@ -79,8 +88,8 @@ function App() {
 					getDepth={getDepth}
 					getMagnitude={getMagnitude}
 					getColorBadge={getColorBadge}/>} />
-				<Route path="/timeline" element={<TimelinePage/>} />
-				<Route path="/compare" element={<ComparePage/>} />
+				<Route path="/timeline" element={<TimelinePage quake={events}/>} />
+				<Route path="/compare" element={<ComparePage quake={events}/>} />
 				<Route path="/alerts" element={<AlertsPage/>} />
 				<Route path="/archive" element={<ArchivePage/>} />
 				<Route path="/learn" element={<LearnPage/>} />

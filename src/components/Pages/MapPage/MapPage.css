@@ -25,6 +25,7 @@
 .map-page__button.active {
     color: #fff;
     background-color: #c2410c;
+    font-weight: 600;
 }
 
 .map-page__label {

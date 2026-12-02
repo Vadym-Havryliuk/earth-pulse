@@ -25,6 +25,7 @@
 .timeline-page__button.active {
     color: #fff;
     background-color: #c2410c;
+    font-weight: 600;
 }
 
 .timeline-page__card {
@@ -42,6 +43,8 @@
     align-items: flex-end;
     gap: 4px;
     margin-bottom: 8px;
+    padding-top: 18px;
+    box-sizing: border-box;
 }
 
 .timeline-page__activity {
@@ -49,38 +52,11 @@
     background-color: #ddd2c6;
     border-top-left-radius: 5px;
     border-top-right-radius: 5px;
+    height: 60%;
 }
 
-.timeline-page__activity.active {
+.timeline-page__activity.max {
     background-color: #c2410c;
-}
-
-.timeline-page__activity:nth-child(1) {
-    height: 36px;
-}
-
-.timeline-page__activity:nth-child(2) {
-    height: 108px;
-}
-
-.timeline-page__activity:nth-child(3) {
-    height: 99px;
-}
-
-.timeline-page__activity:nth-child(4) {
-    height: 90px;
-}
-
-.timeline-page__activity:nth-child(5) {
-    height: 162px;
-}
-
-.timeline-page__activity:nth-child(6) {
-    height: 72px;
-}
-
-.timeline-page__activity:nth-child(7) {
-    height: 63px;
 }
 
 .timeline-page__text {
