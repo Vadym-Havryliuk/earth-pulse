@@ -37,6 +37,13 @@ export type ComparePageProps = {
 	quake: QuakeEvent[]
 }
 
+export type ArchivePageProps = {
+	quake: QuakeEvent[],
+	timeAgo: (date: Date) => string,
+	getMagnitude: (item: QuakeEvent) => string,
+	getColorBadge: (magnitude: number) => string | undefined
+}
+
 const { getEvents } = new Events();
 
 function App() {
@@ -91,7 +98,11 @@ function App() {
 				<Route path="/timeline" element={<TimelinePage quake={events}/>} />
 				<Route path="/compare" element={<ComparePage quake={events}/>} />
 				<Route path="/alerts" element={<AlertsPage/>} />
-				<Route path="/archive" element={<ArchivePage/>} />
+				<Route path="/archive" element={<ArchivePage 
+					quake={events} 
+					timeAgo={timeAgo}
+					getMagnitude={getMagnitude}
+					getColorBadge={getColorBadge}/>} />
 				<Route path="/learn" element={<LearnPage/>} />
 				<Route path="/data" element={<DataPage/>} />
 				<Route path="/events/:event" element={<EventPage quake={events}/>} />

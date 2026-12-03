@@ -1,6 +1,22 @@
+import { useState } from 'react';
+
+import type { ArchivePageProps } from '../../App/App';
+
 import './ArchivePage.css';
 
-const ArchivePage = () => {
+const ArchivePage = ({quake, timeAgo, getMagnitude, getColorBadge}: ArchivePageProps) => {
+    const [page, setPage] = useState<number>(1);
+
+    const onChangePage = (i: number): void => {
+        if (i === -1 && page > 1 || i === 1 && page * 5 <= quake.length) {
+            setPage(page => page + i);
+        }
+    };
+
+    const num: number = quake.length % 5 ? Math.ceil(quake.length / 5) : quake.length / 5;
+
+    console.log(getColorBadge(5));
+
     return (
         <div className="archive-page page">
             <h1 className="archive-page__heading heading">Архів подій</h1>
@@ -32,43 +48,27 @@ const ArchivePage = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>Японія</td>
-                            <td><span className="badge">M 5.8</span></td>
-                            <td>35 км</td>
-                            <td>12 хв</td>
-                        </tr>
-                        <tr>
-                            <td>Чилі</td>
-                            <td><span className="badge">M 4.9</span></td>
-                            <td>62 км</td>
-                            <td>36 хв</td>
-                        </tr>
-                        <tr>
-                            <td>Індонезія</td>
-                            <td><span className="badge">M 6.1</span></td>
-                            <td>28 км</td>
-                            <td>1 год</td>
-                        </tr>
-                        <tr>
-                            <td>Туреччина</td>
-                            <td><span className="badge">M 4.4</span></td>
-                            <td>10 км</td>
-                            <td>2 год</td>
-                        </tr>
-                        <tr>
-                            <td>Нова Зеландія</td>
-                            <td><span className="badge">M 5.2</span></td>
-                            <td>48 км</td>
-                            <td>3 год</td>
-                        </tr>
+                        {
+                            quake.filter((item, i) => i >= (page - 1) * 5 && i < page * 5).map(item => (
+                                <tr>
+                                    <td>{item.place}</td>
+                                    <td>
+                                        <span className={`badge ${getColorBadge(item.magnitude)}`}>
+                                            {getMagnitude(item)}
+                                        </span>
+                                    </td>
+                                    <td>{Math.round(item.depth)} км</td>
+                                    <td>{timeAgo(item.time)}</td>
+                                </tr>
+                            ))
+                        }
                     </tbody>
                 </table>
             </section>
             <div className="archive-page__list-switcher">
-                <button>&larr; Назад</button>
-                <span>Сторінка 1 з 4</span>
-                <button>Далі &rarr;</button>
+                <button onClick={() => onChangePage(-1)}>&larr; Назад</button>
+                <span>Сторінка {page} з {num}</span>
+                <button onClick={() => onChangePage(1)}>Далі &rarr;</button>
             </div>
         </div>
     )
