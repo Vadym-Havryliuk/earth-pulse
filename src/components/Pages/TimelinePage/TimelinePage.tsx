@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
  
-import Events from '../../Servers/Server';
-import type { QuakeEvent } from '../../Servers/Server';
+import Events from '../../../Servers/Server';
+import type { QuakeEvent } from '../../../Servers/Server';
 import type { TimelinePageProps } from '../../App/App';
 
 import './TimelinePage.css';

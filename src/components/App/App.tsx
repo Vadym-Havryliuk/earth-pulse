@@ -11,8 +11,8 @@ import LearnPage from "../Pages/LearnPage/LearnPage";
 import DataPage from "../Pages/DataPage/DataPage";
 import EventPage from "../Pages/EventPage/EventPage";
 import RegionPage from "../Pages/RegionPage/RegionPage";
-import type { QuakeEvent } from "../Servers/Server";
-import Events from "../Servers/Server";
+import type { QuakeEvent } from "../../Servers/Server";
+import Events from "../../Servers/Server";
 
 import './App.css';
 

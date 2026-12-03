@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useState } from 'react';
 
 import type { MapePageProps } from '../../App/App';
-import type { QuakeEvent } from '../../Servers/Server';
+import type { QuakeEvent } from '../../../Servers/Server';
 
 import './MapPage.css';
 

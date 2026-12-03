@@ -1,0 +1,43 @@
+.alerts-rule__rule {
+    background-color: #fff;
+    border: 1px solid #ddd2c6;
+    border-radius: 13px;
+    height: 53.5px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 13px;
+    margin-bottom: 9px;
+}
+
+.alerts-rule__region {
+    width: 120px;
+}
+
+.alerts-rule__condition {
+    flex: 1;
+}
+
+.alerts-rule__active {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.alerts-rule__active input {
+    width: 17px;
+    height: 17px;
+    accent-color: #c2410c;
+}
+
+.alerts-rule__delete {
+    color: #fff;
+    background-color: #be123c;
+    border: none;
+    padding: 5px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 19.5px;
+    font-weight: 600;
+}
