@@ -6,35 +6,60 @@ import './ArchivePage.css';
 
 const ArchivePage = ({quake, timeAgo, getMagnitude, getColorBadge}: ArchivePageProps) => {
     const [page, setPage] = useState<number>(1);
+    const [region, setRegion] = useState<string>('Усі');
+    const [minMagnitude, setMinMagnitude] = useState<number>(0);
+
+    const regionEvents = region === 'Усі' ? quake : 
+        quake.filter(item => {
+            return item.place === region;
+        });
+
+    const magnitudeRegionEvents = regionEvents.filter(item => {
+        return item.magnitude >= minMagnitude;
+    });
 
     const onChangePage = (i: number): void => {
-        if (i === -1 && page > 1 || i === 1 && page * 5 <= quake.length) {
+        if (i === -1 && page > 1 || i === 1 && page * 5 <= magnitudeRegionEvents.length) {
             setPage(page => page + i);
         }
     };
 
-    const num: number = quake.length % 5 ? Math.ceil(quake.length / 5) : quake.length / 5;
+    const num: number = magnitudeRegionEvents.length % 5 ? 
+        Math.ceil(magnitudeRegionEvents.length / 5) : 
+        magnitudeRegionEvents.length / 5;
 
-    console.log(getColorBadge(5));
+    const onChangeRegion = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        setRegion(e.currentTarget.value);
+        setPage(1);
+    }
+
+    const onChangeMagnitude = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        setMinMagnitude(Number(e.currentTarget.value));
+        setPage(1);
+    }
+
+    const regions = ['Усі', 'Японія', 'Індонезія', 'Чилі', 'Туреччина', 'Нова Зеландія', 'Аляска'];
 
     return (
         <div className="archive-page page">
             <h1 className="archive-page__heading heading">Архів подій</h1>
             <div className="archive-page__filter">
-                <select className="archive-page__region select">
-                    <option value="all">Усі</option>
-                    <option value="japan">Японія</option>
-                    <option value="indonesia">Індонезія</option>
-                    <option value="chile">Чилі</option>
-                    <option value="turkey">Туреччина</option>
-                    <option value="new-zealand">Нова Зеландія</option>
-                    <option value="alaska">Аляска</option>
+                <select className="archive-page__region select"
+                    value={region} 
+                    onChange={onChangeRegion}>
+                    {
+                        regions.map(item => (
+                            <option value={item}>{item}</option>
+                        ))
+                    }
                 </select>
-                <select className="archive-page__magnitude select">
-                    <option value="M0">M 0</option>
-                    <option value="M4">M 4</option>
-                    <option value="M5">M 5</option>
-                    <option value="M6">M 6</option>
+                <select className="archive-page__magnitude select" 
+                    value={minMagnitude} 
+                    onChange={onChangeMagnitude}>
+                    <option value="0">M 0</option>
+                    <option value="4">M 4</option>
+                    <option value="5">M 5</option>
+                    <option value="6">M 6</option>
                 </select>
             </div>
             <section className="archive-page__card">
@@ -49,7 +74,7 @@ const ArchivePage = ({quake, timeAgo, getMagnitude, getColorBadge}: ArchivePageP
                     </thead>
                     <tbody>
                         {
-                            quake.filter((item, i) => i >= (page - 1) * 5 && i < page * 5).map(item => (
+                            magnitudeRegionEvents.filter((item, i) => i >= (page - 1) * 5 && i < page * 5).map(item => (
                                 <tr>
                                     <td>{item.place}</td>
                                     <td>

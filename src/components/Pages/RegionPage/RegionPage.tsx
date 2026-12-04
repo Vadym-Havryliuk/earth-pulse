@@ -1,51 +1,69 @@
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import { useState } from 'react';
+
+import type { RegionPageProps } from '../../App/App';
 
 import './RegionPage.css';
 
-const RegionPage = () => {
+const RegionPage = ({quake, regions, timeAgo, getDepth, getMagnitude, getColorBadge}: RegionPageProps) => {
+    const { name } = useParams();
+
+    const [place, setPlace] = useState<string>(() => name ? name : 'Японія');
+
+    const onChangePlace = (e: React.MouseEvent<HTMLButtonElement>) => {
+        setPlace(e.currentTarget.textContent);
+    };
+
+    const visibleEvents = quake.filter(item => item.place === place)
+        .filter((item, i) => i < 3);
+
+    const maxMagnitude = Number(visibleEvents.map(item => item.magnitude).reduce((biggest, current) => {
+        return current > biggest ? current : biggest;
+    }, 0).toFixed(1));
+
+    const averageDepth = Math.round(visibleEvents.map(item => item.depth).reduce((prev, current) => {
+       return prev + current;
+    }, 0) / visibleEvents.length);
+
     return (
         <div className="region-page page">
-            <h1 className="region-page__heading heading">Регіон: Японія</h1>
+            <h1 className="region-page__heading heading">Регіон: {place}</h1>
             <div className="region-page__region-group">
-                <button className="region-page__region-button active">Японія</button>
-                <button className="region-page__region-button">Індонезія</button>
-                <button className="region-page__region-button">Чилі</button>
-                <button className="region-page__region-button">Туреччина</button>
-                <button className="region-page__region-button">Нова Зеландія</button>
-                <button className="region-page__region-button">Аляска</button>
+                {
+                    regions.map(region => {
+                        let classes: string ='region-page__region-button';
+                        if (region === place) classes += ' active';
+
+                        return <button className={classes} onClick={onChangePlace}>{region}</button>
+                    })
+                }
             </div>
             <div className="region-page__parameters">
                 <div className="region-page__card">
                     <span>Подій</span>
-                    <b>3</b>
+                    <b>{visibleEvents.length}</b>
                 </div>
                 <div className="region-page__card">
                     <span>Максимум</span>
-                    <b>M 5.8</b>
+                    <b>M {maxMagnitude}</b>
                 </div>
                 <div className="region-page__card">
                     <span>Середня глибина</span>
-                    <b>40 км</b>
+                    <b>{averageDepth} км</b>
                 </div>
             </div>
             <div className="region-page__events">
                 <h2 className="region-page__events-heading">Останні події</h2>
                 <div className="region-page__events-list">
-                    <Link to="/events/1" className="region-page__event">
-                        <span className="badge">M 5.8</span>
-                        <span>глибина 35 км</span>
-                        <span>12 хв тому</span>
-                    </Link>
-                    <Link to="/events/1" className="region-page__event">
-                        <span className="badge">M 5.5</span>
-                        <span>глибина 70 км</span>
-                        <span>9 год тому</span>
-                    </Link>
-                    <Link to="/events/1" className="region-page__event">
-                        <span className="badge">M 4.6</span>
-                        <span>глибина 15 км</span>
-                        <span>4 дн. тому</span>
-                    </Link>
+                    {
+                        visibleEvents.map(item => (
+                            <Link to={`/events/${item.id}`} className="region-page__event">
+                                <span className={`${getColorBadge(item.magnitude)}`}>{getMagnitude(item)}</span>
+                                <span>{getDepth(item)}</span>
+                                <span>{timeAgo(item.time)}</span>
+                            </Link>
+                        ))
+                    }
                 </div>
             </div>
         </div>

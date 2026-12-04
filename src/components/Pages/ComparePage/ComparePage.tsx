@@ -9,16 +9,7 @@ const ComparePage = ({quake}: ComparePageProps) => {
     const [regionA, setRegionA] = useState<string>("Японія");
     const [regionB, setRegionB] = useState<string>("Чилі");
 
-    const regionKeywords: Record<string, string[]> = {
-        "Японія": ["japan"], 
-        "Індонезія": ["indonesia"], 
-        "Чилі": ["chile"], 
-        "Туреччина": ["turkey", "türkiye"], 
-        "Нова Зеландія": ["new zealand"], 
-        "Аляска": ["alaska", ", ak"]
-    };
-
-    const regions = ["Японія", "Індонезія", "Чилі", "Туреччина", "Нова Зеландія", "Аляска"];
+    const regions: string[] = ['Японія', 'Індонезія', 'Чилі', 'Туреччина', 'Нова Зеландія', 'Аляска'];
 
     const changeRegionA = (e: React.ChangeEvent<HTMLSelectElement>) => {
         setRegionA(e.currentTarget.value);
@@ -29,11 +20,11 @@ const ComparePage = ({quake}: ComparePageProps) => {
     }
 
     const regionQuakeA: QuakeEvent[] = quake.filter(item => {
-        return regionKeywords[regionA].some(word => item.place.toLowerCase().includes(word));
+        return item.place === regionA;
     });
 
     const regionQuakeB: QuakeEvent[] = quake.filter(item => {
-        return regionKeywords[regionB].some(word => item.place.toLowerCase().includes(word));
+        return item.place === regionB;
     });
 
     const biggestEventA: number = +regionQuakeA.map(item => item.magnitude).reduce((biggest, current) => {
