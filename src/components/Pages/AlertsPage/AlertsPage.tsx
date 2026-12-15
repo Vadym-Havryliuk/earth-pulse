@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import AlertRule from '../../Elements/AlertRule/AlertRule';
 
 import './AlertsPage.css';
+import type { AlertsPageProps } from '../../App/App';
 
 export type AlertRuleProps = {
     region: string,
@@ -13,7 +14,14 @@ export type AlertRuleProps = {
     deleteRule: (id: number) => void
 }
 
-const AlertsPage = () => {
+const AlertsPage = ({
+    grey, 
+    white,
+    black1,
+    black2,
+    black3,
+    black4,
+    black5}: AlertsPageProps) => {
     const [rules, setRules] = useState<{
         region: string;
         minMagnitude: number;

@@ -44,17 +44,11 @@
     color: #1a1410;
 }
 
-.nav__link.active {
-    background-color: #c2410c;
-    color: #fff;
-    font-weight: 600;
-}
-
 .theme-btn {
     display: grid;
     place-items: center; 
-    width: 36px;
-    height: 32px;
+    width: 32px;
+    height: 29px;
     padding: 0;
     border: 0;
     border-radius: 10px;
@@ -66,14 +60,9 @@
 .theme-btn::before {
     content: "";
     box-sizing: border-box;
-    width: 16px;
-    height: 16px;
-    border: 2px solid currentColor;
+    width: 10px;
+    height: 10px;
+    border: 1px solid currentColor;
     border-radius: 50%;
     background: linear-gradient(to right, currentColor 50%, transparent 50%);
-}
-
-:root[data-theme="dark"] .theme-btn {
-    background: #2a2420;
-    color: #f6f4f1;
 }

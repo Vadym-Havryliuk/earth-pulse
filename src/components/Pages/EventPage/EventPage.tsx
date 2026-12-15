@@ -5,7 +5,19 @@ import type { EventPageProps } from '../../App/App';
 
 import './EventPage.css';
 
-const EventPage = ({quake, timeAgo, getDepth, getMagnitude, getColorBadge}: EventPageProps) => {
+const EventPage = ({
+    quake, 
+    timeAgo, 
+    getDepth,
+    getMagnitude, 
+    getColorBadge,
+    grey, 
+    white,
+    black1,
+    black2,
+    black3,
+    black4,
+    black5}: EventPageProps) => {
     const { event } = useParams();
 
     const quakeData = quake.filter((item) => {

@@ -4,7 +4,18 @@ import type { ArchivePageProps } from '../../App/App';
 
 import './ArchivePage.css';
 
-const ArchivePage = ({quake, timeAgo, getMagnitude, getColorBadge}: ArchivePageProps) => {
+const ArchivePage = ({
+    quake, 
+    timeAgo, 
+    getMagnitude, 
+    getColorBadge,
+    grey, 
+    white,
+    black1,
+    black2,
+    black3,
+    black4,
+    black5}: ArchivePageProps) => {
     const [page, setPage] = useState<number>(1);
     const [region, setRegion] = useState<string>('Усі');
     const [minMagnitude, setMinMagnitude] = useState<number>(0);

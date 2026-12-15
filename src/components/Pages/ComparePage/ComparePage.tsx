@@ -5,7 +5,15 @@ import type { QuakeEvent } from '../../../Servers/Server';
 
 import './ComparePage.css';
 
-const ComparePage = ({quake}: ComparePageProps) => {
+const ComparePage = ({
+    quake, 
+    grey, 
+    white,
+    black1,
+    black2,
+    black3,
+    black4,
+    black5}: ComparePageProps) => {
     const [regionA, setRegionA] = useState<string>("Японія");
     const [regionB, setRegionB] = useState<string>("Чилі");
 

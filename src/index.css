@@ -62,3 +62,35 @@ button {
 .badge-4 {
     background-color: #ef4444;
 }
+
+.orange-background {
+    background-color: #f97316;
+}
+
+.gray-text {
+    background-color: #8b97aa;
+}
+
+.white-text {
+    background-color: #f1f5f9; 
+}
+
+.block-background {
+    background-color: #12171f;
+}
+
+.button-background {
+    background-color: #1b222d;
+}
+
+.h {
+    background-color: #2c3646
+}
+
+.a {
+    color: #1a0e05;
+}
+
+.background {
+    color: #0a0d12;
+}

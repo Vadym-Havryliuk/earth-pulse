@@ -6,8 +6,15 @@ import type { TimelinePageProps } from '../../App/App';
 
 import './TimelinePage.css';
 
-const TimelinePage = ({quake}: TimelinePageProps) => {
+const TimelinePage = ({quake, dark}: TimelinePageProps) => {
     const [filter, setFilter] = useState<string>('7 days');
+
+    const headingColor = dark ? {color: '#f1f5f9'} : {};
+    const textColor = dark ? {color: '#8b97aa'} : {};
+    const cardBackground = dark ? {backgroundColor: '#12171f', border: '1px solid #2c3646'} : {};
+    const elementColor = dark ? {backgroundColor: '#2c3646'} : {};
+    const buttonStyle = {...headingColor, ...cardBackground};
+    const buttonActiveStyle = dark ? {...buttonStyle, backgroundColor: '#f97316', color: '#1a0e05'} : {};
 
     let countOfElements: number = 7;
     
@@ -55,41 +62,49 @@ const TimelinePage = ({quake}: TimelinePageProps) => {
 
     return (
         <div className="timeline-page page">
-            <h1 className="timeline-page__heading heading">Таймлайн подій</h1>
-            <p className="timeline-page__description description">Кількість подій за день.</p>
+            <h1 className="timeline-page__heading heading" style={headingColor}>Таймлайн подій</h1>
+            <p className="timeline-page__description description" style={textColor}>Кількість подій за день.</p>
             <div className="timeline-page__buttons">
                 <button 
                     className={`timeline-page__button ${active24}`} 
                     data-time="24 hours"
-                    onClick={e => chooseFilter(e)}>
+                    onClick={e => chooseFilter(e)}
+                    style={active24 ? buttonActiveStyle : buttonStyle}>
                     24 години</button>
                 <button 
                     className={`timeline-page__button ${active7}`}
                     data-time="7 days"
-                    onClick={e => chooseFilter(e)}>
+                    onClick={e => chooseFilter(e)}
+                    style={active7 ? buttonActiveStyle : buttonStyle}>
                     7 днів</button>
                 <button 
                     className={`timeline-page__button ${active30}`}
                     data-time="30 days"
-                    onClick={e => chooseFilter(e)}>
+                    onClick={e => chooseFilter(e)}
+                    style={active30 ? buttonActiveStyle : buttonStyle}>
                     30 днів</button>
             </div>
-            <div className="timeline-page__card">
+            <div className="timeline-page__card" style={cardBackground}>
                 <div className="timeline-page__graph">
                     {
                         Array.from({length: countOfElements}, (item, i) => {
                             const height: string = `${(getActivities()[i] / max) * 100}%`;
                             let classes: string = 'timeline-page__activity';
+                            let maxBackground = {};
 
-                            if (getActivities()[i] === max) classes += ' max';
+                            if (getActivities()[i] === max) {
+                                classes += ' max';
+
+                                if (dark) maxBackground = {backgroundColor: '#f97316'};
+                            }
 
                             return (
-                                <div className={classes} style={{height: height}}></div>
+                                <div className={classes} style={{height, ...elementColor, ...maxBackground}}></div>
                             )
                         })
                     }
                 </div>
-                <span className="timeline-page__text">Пік активності позначено акцентним кольором.</span>
+                <span className="timeline-page__text" style={textColor}>Пік активності позначено акцентним кольором.</span>
             </div>
         </div>
     )

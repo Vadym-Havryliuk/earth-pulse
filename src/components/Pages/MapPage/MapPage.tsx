@@ -6,9 +6,26 @@ import type { QuakeEvent } from '../../../Servers/Server';
 
 import './MapPage.css';
 
-const MapPage = ({quake, timeAgo, getDepth, getMagnitude, getColorBadge}: MapePageProps) => {
+const MapPage = ({
+    quake, 
+    timeAgo, 
+    getDepth, 
+    getMagnitude, 
+    getColorBadge,
+    dark}: MapePageProps) => {
     const [filter, setFilter] = useState<string>('7 days');
     const [minMagnitude, setMinMagnitude] = useState<number>(4);
+
+    const headingColor = dark ? {color: '#f1f5f9'} : {};
+    const textColor = dark ? {color: '#8b97aa'} : {};
+    const cardStyles = dark ? {backgroundColor: '#12171f', border: '1px solid #2c3646'} : {};
+    const buttonStyles = {...headingColor, ...cardStyles};
+    const activeButtonStyles = dark ? {...buttonStyles, backgroundColor: '#f97316', color: '#1a0e05'} : {};
+    const rangeStyles = dark ? {
+        accentColor: '#f97316', 
+        backgroundColor: 'rgb(52, 52, 52)', 
+        border: '1px solid #5f5f5f'
+    } : {};
 
     const chooseFilter = (e: React.MouseEvent<HTMLButtonElement>): void => {
         const time: string | undefined = e.currentTarget.dataset.time;
@@ -43,13 +60,13 @@ const MapPage = ({quake, timeAgo, getDepth, getMagnitude, getColorBadge}: MapePa
 
     const eventElements: React.JSX.Element[] = visibleEvents.map(item => {
         return (
-            <Link className="main-page__item" to={`/events/${item.id}`}>
+            <Link className="main-page__item" to={`/events/${item.id}`} style={cardStyles}>
                 <span className={`main-page__badge ${getColorBadge(Number(item.magnitude))}`}>
                     {getMagnitude(item)}
                 </span>
                 <span className="main-page__sp">
-                    <b>{item.place}</b><br/>
-                    <span className="main-page__mute">{getDepth(item)} · {timeAgo(item.time)}</span>
+                    <b style={headingColor}>{item.place}</b><br/>
+                    <span className="main-page__mute" style={textColor}>{getDepth(item)} · {timeAgo(item.time)}</span>
                 </span>
             </Link>
         )
@@ -57,23 +74,28 @@ const MapPage = ({quake, timeAgo, getDepth, getMagnitude, getColorBadge}: MapePa
 
     return (
         <div className="map-page page">
-            <h1 className="map-page__heading heading">Live-карта подій</h1>
-            <p className="map-page__description description">Землетруси за обраний період. Натисніть подію, щоб відкрити деталі. Дані умовні.</p>
+            <h1 className="map-page__heading heading" style={headingColor}>Live-карта подій</h1>
+            <p className="map-page__description description" style={textColor}>
+                Землетруси за обраний період. Натисніть подію, щоб відкрити деталі. Дані умовні.
+            </p>
             <div className="map-page__buttons">
                 <button 
                     onClick={e => chooseFilter(e)} 
                     className={`map-page__button ${active24}`} 
-                    data-time="24 hours">24 години</button>
+                    data-time="24 hours"
+                    style={active24 ? activeButtonStyles : buttonStyles}>24 години</button>
                 <button 
                     onClick={e => chooseFilter(e)} 
                     className={`map-page__button ${active7}`} 
-                    data-time="7 days">7 днів</button>
+                    data-time="7 days"
+                    style={active7 ? activeButtonStyles : buttonStyles}>7 днів</button>
                 <button 
                     onClick={e => chooseFilter(e)} 
                     className={`map-page__button ${active30}`} 
-                    data-time="30 days">30 днів</button>
+                    data-time="30 days"
+                    style={active30 ? activeButtonStyles : buttonStyles}>30 днів</button>
             </div>
-            <label htmlFor="magnitude" className="map-page__label">
+            <label htmlFor="magnitude" className="map-page__label"  style={headingColor}>
                 Мінімальна магнітуда: <b id="mv">
                     M {minMagnitude % 1 === 0 ? `${minMagnitude}.0` : minMagnitude}
                 </b>
@@ -86,10 +108,11 @@ const MapPage = ({quake, timeAgo, getDepth, getMagnitude, getColorBadge}: MapePa
                 max="7"
                 step="0.5"
                 value={minMagnitude}
+                style={rangeStyles}
                 onChange={e => changeRange(e)}
             />
             <div className="map-page__main-content">
-                <div className="map-page__map">
+                <div className="map-page__map" style={cardStyles}>
                     <div className="map-page__map-image">
                         <div className="map-page__land land-na1"></div>
                         <div className="map-page__land land-na2"></div>
@@ -112,8 +135,8 @@ const MapPage = ({quake, timeAgo, getDepth, getMagnitude, getColorBadge}: MapePa
                         <div className="map-page__land land-au2"></div>
                     </div>
                 </div>
-                <div className="map-page__events">
-                    <h2 className="map-page__events-heading">Події ({rangeEvents.length})</h2>
+                <div className="map-page__events" style={cardStyles}>
+                    <h2 className="map-page__events-heading" style={headingColor}>Події ({rangeEvents.length})</h2>
                     <div className="main-page__events-wrapper">
                         {eventElements}
                     </div>

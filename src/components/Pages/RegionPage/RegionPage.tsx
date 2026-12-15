@@ -5,7 +5,20 @@ import type { RegionPageProps } from '../../App/App';
 
 import './RegionPage.css';
 
-const RegionPage = ({quake, regions, timeAgo, getDepth, getMagnitude, getColorBadge}: RegionPageProps) => {
+const RegionPage = ({
+    quake, 
+    regions, 
+    timeAgo, 
+    getDepth, 
+    getMagnitude, 
+    getColorBadge,
+    grey, 
+    white,
+    black1,
+    black2,
+    black3,
+    black4,
+    black5}: RegionPageProps) => {
     const { name } = useParams();
 
     const [place, setPlace] = useState<string>(() => name ? name : 'Японія');

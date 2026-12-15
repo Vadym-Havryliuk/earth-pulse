@@ -1,6 +1,15 @@
+import type { LearnPageProps } from '../../App/App';
 import './LearnPage.css';
 
-const LearnPage = () => {
+const LearnPage = ({
+    grey, 
+    white,
+    black1,
+    black2,
+    black3,
+    black4,
+    black5
+}: LearnPageProps) => {
     return (
         <div className="learn-page page">
             <h1 className="learn-page__heading heading">Що означає магнітуда</h1>

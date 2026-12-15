@@ -1,6 +1,14 @@
+import type { DataPageProps } from '../../App/App';
 import './DataPage.css';
 
-const DataPage = () => {
+const DataPage = ({
+    grey, 
+    white,
+    black1,
+    black2,
+    black3,
+    black4,
+    black5}: DataPageProps) => {
     return (
         <div className="data-page page">
             <h1 className="data-page__heading heading">Про дані</h1>
@@ -26,7 +34,7 @@ const DataPage = () => {
             <div className="data-page__details">
                 <details>
                     <summary>
-                        Чим магнітуда відрізняється від інтенсивності?
+                        Чим магнітуда відрізняється віwд інтенсивності?
                     </summary>
                     <p>
                         Магнітуда вимірює енергію події, а інтенсивність те, як її відчули в конкретному місці.

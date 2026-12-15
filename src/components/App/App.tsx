@@ -17,15 +17,7 @@ import Events from "../../Servers/Server";
 import './App.css';
 
 export type MapePageProps = {
-	quake: QuakeEvent[],
-	timeAgo: (date: Date) => string,
-	getDepth: (item: QuakeEvent) => string,
-	getMagnitude: (item: QuakeEvent) => string,
-	getColorBadge: (magnitude: number) => string | undefined,
-	chooseFilter: (e: React.MouseEvent<HTMLButtonElement>) => void 
-};
-
-export type EventPageProps = {
+	dark: boolean,
 	quake: QuakeEvent[],
 	timeAgo: (date: Date) => string,
 	getDepth: (item: QuakeEvent) => string,
@@ -33,15 +25,27 @@ export type EventPageProps = {
 	getColorBadge: (magnitude: number) => string | undefined
 };
 
+export type EventPageProps = {
+	dark: boolean,
+	quake: QuakeEvent[],
+	timeAgo: (date: Date) => string,
+	getDepth: (item: QuakeEvent) => string,
+	getMagnitude: (item: QuakeEvent) => string,
+	getColorBadge: (magnitude: number) => string | undefined
+}
+
 export type TimelinePageProps = {
+	dark: boolean,
 	quake: QuakeEvent[]
 }
 
 export type ComparePageProps = {
+	dark: boolean,
 	quake: QuakeEvent[]
 }
 
 export type ArchivePageProps = {
+	dark: boolean,
 	quake: QuakeEvent[],
 	timeAgo: (date: Date) => string,
 	getMagnitude: (item: QuakeEvent) => string,
@@ -49,6 +53,7 @@ export type ArchivePageProps = {
 }
 
 export type RegionPageProps = {
+	dark: boolean,
 	quake: QuakeEvent[],
 	regions: string[],
 	timeAgo: (date: Date) => string,
@@ -57,10 +62,28 @@ export type RegionPageProps = {
 	getColorBadge: (magnitude: number) => string | undefined
 }
 
+export type LearnPageProps = {
+	dark: boolean
+}
+
+export type DataPageProps = {
+	dark: boolean
+}
+
+export type AlertswPageProps = {
+	dark: boolean
+}
+
+export type HeaderProps = {
+	dark: boolean,
+	toggleScreen: () => void
+}
+
 const { getEvents } = new Events();
 
 function App() {
 	const [events, setEvents] = useState<QuakeEvent[]>([]);
+	const [dark, setDark] = useState<boolean>(false);
 
 	const regionKeywords: Record<string, string[]> = {
         'Японія': ['japan'], 
@@ -104,6 +127,14 @@ function App() {
 		});
 	}, []);
 
+	useEffect(() => {
+		if (dark) {
+			document.body.style.backgroundColor = '#0a0d12';
+		} else {
+			document.body.style.backgroundColor = '#f6f4f1';
+		}
+	}, [dark])
+
 	const timeAgo = (date: Date): string => {
 		const minutes: number = Math.floor((Date.now() - date.getTime()) / 1000 / 60);
 
@@ -136,33 +167,45 @@ function App() {
 		if (magnitude < 4 && magnitude >= 2) return 'badge-1';
 	}
 
+	const toggleScreen = () => {
+		setDark(dark => !dark);
+	};
+
 	return (
 		<>
-			<Header/>
+			<Header dark={dark} toggleScreen={toggleScreen}/>
 			<Routes>
 				<Route path="/" element={<MapPage 
+					dark={dark}
 					quake={events} 
 					timeAgo={timeAgo}
 					getDepth={getDepth}
 					getMagnitude={getMagnitude}
-					getColorBadge={getColorBadge}/>} />
-				<Route path="/timeline" element={<TimelinePage quake={events}/>} />
-				<Route path="/compare" element={<ComparePage quake={events}/>} />
-				<Route path="/alerts" element={<AlertsPage/>} />
-				<Route path="/archive" element={<ArchivePage 
+					getColorBadge={getColorBadge}/>}/>
+				<Route path="/timeline" element={<TimelinePage 
+					quake={events}
+					dark={dark}/>} />
+				<Route path="/compare" element={<ComparePage 
+					quake={events}
+					dark={dark}/>} />
+				<Route path="/alerts" element={<AlertsPage dark={dark}/>} />
+				<Route path="/archive" element={<ArchivePage
+					dark={dark} 
 					quake={events} 
 					timeAgo={timeAgo}
 					getMagnitude={getMagnitude}
 					getColorBadge={getColorBadge}/>} />
-				<Route path="/learn" element={<LearnPage/>} />
-				<Route path="/data" element={<DataPage/>} />
-				<Route path="/events/:event" element={<EventPage 
+				<Route path="/learn" element={<LearnPage dark={dark}/>} />
+				<Route path="/data" element={<DataPage dark={dark}/>} />
+				<Route path="/events/:event" element={<EventPage
+					dark={dark} 
 					quake={events}
 					timeAgo={timeAgo}
 					getDepth={getDepth}
 					getMagnitude={getMagnitude}
 					getColorBadge={getColorBadge}/>} />
 				<Route path="/region/:name" element={<RegionPage
+					dark={dark}
 					quake={events}
 					regions={regions}
 					timeAgo={timeAgo}
