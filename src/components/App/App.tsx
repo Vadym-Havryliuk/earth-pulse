@@ -70,7 +70,7 @@ export type DataPageProps = {
 	dark: boolean
 }
 
-export type AlertswPageProps = {
+export type AlertsPageProps = {
 	dark: boolean
 }
 

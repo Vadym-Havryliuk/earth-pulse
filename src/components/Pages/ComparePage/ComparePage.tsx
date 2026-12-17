@@ -5,17 +5,22 @@ import type { QuakeEvent } from '../../../Servers/Server';
 
 import './ComparePage.css';
 
-const ComparePage = ({
-    quake, 
-    grey, 
-    white,
-    black1,
-    black2,
-    black3,
-    black4,
-    black5}: ComparePageProps) => {
+const ComparePage = ({quake, dark}: ComparePageProps) => {
     const [regionA, setRegionA] = useState<string>("Японія");
     const [regionB, setRegionB] = useState<string>("Чилі");
+
+    const headingColor = dark ? {color: '#f1f5f9'} : {};
+    const selectStyles = dark ? {
+        color: '#f1f5f9', 
+        backgroundColor: '#1b222d',
+        border: '1px solid #2c3646'
+    } : {};
+    const cardStyles = dark ? {backgroundColor: '#12171f', border: '1px solid #2c3646'} : {};
+    const textColor = dark ? {color: '#8b97aa'} : {};
+    const fillColor = dark ? {backgroundColor: '#f97316'} : {};
+    const barColor = dark ? {backgroundColor: '#2c3646'} : {};
+
+    const selectTheme = dark ? 'dark' : 'light';
 
     const regions: string[] = ['Японія', 'Індонезія', 'Чилі', 'Туреччина', 'Нова Зеландія', 'Аляска'];
 
@@ -60,75 +65,90 @@ const ComparePage = ({
 
     return (
         <div className="compare-page page">
-            <h1 className="compare-page__heading heading">Порівняння регіонів</h1>
+            <h1 className="compare-page__heading heading" style={headingColor}>Порівняння регіонів</h1>
             <div className="compare-page__compare-controls">
-                <select 
-                    className="compare-page__region select" 
+                <select
+                    style={selectStyles} 
+                    className={`compare-page__region select ${selectTheme}`}
                     value={regionA} 
                     onChange={e => changeRegionA(e)}>
-                    {regions.map((r) => (
-                        <option key={r} value={r}>{r}</option>
-                    ))}
+                    {regions.map((r) => {
+                        const selectedStyle = r === regionA ? 
+                        {
+                            backgroundColor: '#8ad8fa',
+                            color: '#8b97aa'
+                        } : {};
+
+                        return <option key={r} value={r} style={selectedStyle}>{r}</option>;
+                    })}
                 </select>
-                <span className="compare-page__vs">vs</span>
-                <select className="compare-page__region select" 
+                <span className="compare-page__vs" style={headingColor}>vs</span>
+                <select 
+                    style={selectStyles}
+                    className={`compare-page__region select ${selectTheme}`} 
                     value={regionB} 
                     onChange={e => changeRegionB(e)}>
-                    {regions.map((r) => (
-                        <option key={r} value={r}>{r}</option>
-                    ))}
+                    {regions.map((r) => {
+                        const selectedStyle = r === regionB && dark ? 
+                        {
+                            backgroundColor: '#8ad8fa',
+                            color: '#8b97aa'
+                        } : {};
+
+                        return <option key={r} value={r} style={selectedStyle}>{r}</option>;
+                    })}
                 </select>
             </div>
-            <section className="compare-page__compare-card">
+            <section className="compare-page__compare-card" style={cardStyles}>
                 <div className="compare-page__row">
-                    <p className="compare-page__label">Подій (у вибірці)</p>
+                    <p className="compare-page__label" style={textColor}>Подій (у вибірці)</p>
                     <div className="compare-page__line">
-                        <b className="compare-page__value">{countA}</b>
-                        <div className="bar">
-                            <div 
+                        <b className="compare-page__value" style={headingColor}>{countA}</b>
+                        <div className="bar" style={barColor}>
+                            <div
                                 className="bar__fill" 
-                                style={{width: `${(countA / maxCount) * 100}%`}}></div>
+                                style={{width: `${(countA / maxCount) * 100}%`, ...fillColor}}></div>
                         </div>
-                        <div className="bar">
+                        <div className="bar" style={barColor}>
                             <div 
                                 className="bar__fill bar__fill_blue" 
                                 style={{width: `${(countB / maxCount) * 100}%`}}></div>
                         </div>
-                        <b className="compare-page__value">{countB}</b>
+                        <b className="compare-page__value" style={headingColor}>{countB}</b>
                     </div>
                 </div>
                 <div className="compare-page__row">
-                    <p className="compare-page__label">Найсильніша подія</p>
+                    <p className="compare-page__label" style={textColor}>Найсильніша подія</p>
                     <div className="compare-page__line">
-                        <b className="compare-page__value">{biggestEventA}</b>
-                        <div className="bar">
+                        <b className="compare-page__value" style={headingColor}>{biggestEventA}</b>
+                        <div className="bar" style={barColor}>
                             <div 
                                 className="bar__fill" 
-                                style={{width: `${(biggestEventA / maxMagnitude) * 100}%`}}></div>
+                                style={{width: `${(biggestEventA / maxMagnitude) * 100}%`, ...fillColor}}></div>
                         </div>
-                        <div className="bar">
+                        <div className="bar" style={barColor}>
                             <div 
                                 className="bar__fill bar__fill_blue" 
                                 style={{width: `${(biggestEventB / maxMagnitude) * 100}%`}}></div>
                         </div>
-                        <b className="compare-page__value">{biggestEventB}</b>
+                        <b className="compare-page__value" style={headingColor}>{biggestEventB}</b>
                     </div>
                 </div>
                 <div className="compare-page__row">
-                    <p className="compare-page__label">Середня глибина, км</p>
+                    <p className="compare-page__label" style={textColor}>Середня глибина, км</p>
                     <div className="compare-page__line">
-                        <b className="compare-page__value">{averageDepthA}</b>
-                        <div className="bar">
+                        <b className="compare-page__value" style={headingColor}>{averageDepthA}</b>
+                        <div className="bar" style={barColor}>
                             <div 
                                 className="bar__fill" 
-                                style={{width: `${(averageDepthA / maxDepth) * 100}%`}}></div>
+                                style={{width: `${(averageDepthA / maxDepth) * 100}%`, ...fillColor}}></div>
                         </div>
-                        <div className="bar">
+                        <div className="bar" style={barColor}>
                             <div 
                                 className="bar__fill bar__fill_blue"
                                 style={{width: `${(averageDepthB / maxDepth) * 100}%`}}></div>
                         </div>
-                        <b className="compare-page__value">{averageDepthB}</b>
+                        <b className="compare-page__value" style={headingColor}>{averageDepthB}</b>
                     </div>
                 </div>
             </section>

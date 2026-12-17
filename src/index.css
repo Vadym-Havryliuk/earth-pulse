@@ -37,8 +37,17 @@ button {
     border-radius: 11px;
 }
 
-.select:focus {
+.select.light:focus {
     outline: 3px solid #c2410c;
+}
+
+.select.dark:focus {
+    outline: 3px solid #f97316;
+}
+
+.select.dark option:hover {
+    background-color: #8ad8fa;
+    color: #8b97aa;
 }
 
 .page {

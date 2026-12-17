@@ -11,17 +11,13 @@ export type AlertRuleProps = {
     alertType: string,
     isActive: boolean,
     toggleRule: () => void,
-    deleteRule: (id: number) => void
+    deleteRule: (id: number) => void,
+    style: {backgroundColor: string, border: string} | {},
+    headingColor: {color: string} | {},
+    dark: boolean
 }
 
-const AlertsPage = ({
-    grey, 
-    white,
-    black1,
-    black2,
-    black3,
-    black4,
-    black5}: AlertsPageProps) => {
+const AlertsPage = ({dark}: AlertsPageProps) => {
     const [rules, setRules] = useState<{
         region: string;
         minMagnitude: number;
@@ -36,6 +32,14 @@ const AlertsPage = ({
             {region: 'Чилі', minMagnitude: 6, alertType: 'Push', isActive: true}
         ]
     });
+
+    const cardStyles = dark ? {backgroundColor: '#12171f', border: '1px solid #2c3646'} : {};
+    const selectStyles = dark ? {backgroundColor: '#1b222d', border: '1px solid #2c3646'} : {};
+    const headingColor = dark ? {color: '#f1f5f9'} : {};
+    const buttonStyles = dark ? {backgroundColor: '#f97316', color: '#1a0e05'} : {};
+    const textColor = dark ? {color: '#8b97aa'} : {};
+
+    const selectTheme = dark ? 'dark' : 'light';
 
     const [region, setRegion] = useState<string>('Японія');
     const [minValue, setMinValue] = useState<number>(5);
@@ -75,11 +79,14 @@ const AlertsPage = ({
 
     return (
         <div className="alerts-page page">
-            <h1 className="alerts-page__heading heading">Сповіщення</h1>
-            <p className="alerts-page__description description">Правила підписок: регіон, поріг магнітуди й канал.</p>
-            <div className="alerts-page__parameters">
+            <h1 className="alerts-page__heading heading" style={headingColor}>Сповіщення</h1>
+            <p className="alerts-page__description description" style={textColor}>
+                Правила підписок: регіон, поріг магнітуди й канал.
+            </p>
+            <div className="alerts-page__parameters" style={cardStyles}>
                 <select 
-                    className="alerts-page__region select" 
+                    style={{...selectStyles, ...headingColor}}
+                    className={`alerts-page__region select ${selectTheme}`} 
                     value={region}
                     onChange={e => onChangeRegion(e)}>
                     <option value="Японія">Японія</option>
@@ -89,8 +96,9 @@ const AlertsPage = ({
                     <option value="Нова Зеландія">Нова Зеландія</option>
                     <option value="Аляска">Аляска</option>
                 </select>
-                <select 
-                    className="alerts-page__number select" 
+                <select
+                    style={{...selectStyles, ...headingColor}} 
+                    className={`alerts-page__number select ${selectTheme}`} 
                     value={minValue}
                     onChange={e => onChangeMinValue(e)}>
                     <option value="4">4</option>
@@ -98,23 +106,28 @@ const AlertsPage = ({
                     <option value="6">6</option>
                     <option value="7">7</option>
                 </select>
-                <select 
-                    className="alerts-page__email-push select" 
+                <select
+                    style={{...selectStyles, ...headingColor}}
+                    className={`alerts-page__email-push select ${selectTheme}`} 
                     value={alertType}
                     onChange={e => onChangeAlertType(e)}>
                     <option value="Email">Email</option>
                     <option value="Push">Push</option>
                 </select>
                 <button 
+                    style={buttonStyles}
                     className="alerts-page__rule-button" 
                     onClick={() => addNewRule(region, minValue, alertType)}>
                         + Додати правило
-                    </button>
+                </button>
             </div>
             <ul className="alerts-page__rules">
                 {
                     rules.map((item, index) => (
-                        <AlertRule {...item} 
+                        <AlertRule {...item}
+                            dark={dark}
+                            headingColor={headingColor}
+                            style={cardStyles} 
                             toggleRule={() => toggleRule(index)}
                             deleteRule={() => deleteRule(index)}/>
                     ))
