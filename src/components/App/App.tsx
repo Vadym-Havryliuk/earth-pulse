@@ -11,54 +11,54 @@ import LearnPage from "../Pages/LearnPage/LearnPage";
 import DataPage from "../Pages/DataPage/DataPage";
 import EventPage from "../Pages/EventPage/EventPage";
 import RegionPage from "../Pages/RegionPage/RegionPage";
-import type { QuakeEvent } from "../../Servers/Server";
-import Events from "../../Servers/Server";
+import type { QuakeEvents } from "../../Servers/ExtraServer";
+import EventsData from "../../Servers/ExtraServer";
 
 import './App.css';
 
 export type MapePageProps = {
 	dark: boolean,
-	quake: QuakeEvent[],
+	quake: QuakeEvents[],
 	timeAgo: (date: Date) => string,
-	getDepth: (item: QuakeEvent) => string,
-	getMagnitude: (item: QuakeEvent) => string,
+	getDepth: (item: QuakeEvents) => string,
+	getMagnitude: (item: QuakeEvents) => string,
 	getColorBadge: (magnitude: number) => string | undefined
 };
 
 export type EventPageProps = {
 	dark: boolean,
-	quake: QuakeEvent[],
+	quake: QuakeEvents[],
 	timeAgo: (date: Date) => string,
-	getDepth: (item: QuakeEvent) => string,
-	getMagnitude: (item: QuakeEvent) => string,
+	getDepth: (item: QuakeEvents) => string,
+	getMagnitude: (item: QuakeEvents) => string,
 	getColorBadge: (magnitude: number) => string | undefined
 }
 
 export type TimelinePageProps = {
 	dark: boolean,
-	quake: QuakeEvent[]
+	quake: QuakeEvents[]
 }
 
 export type ComparePageProps = {
 	dark: boolean,
-	quake: QuakeEvent[]
+	quake: QuakeEvents[]
 }
 
 export type ArchivePageProps = {
 	dark: boolean,
-	quake: QuakeEvent[],
+	quake: QuakeEvents[],
 	timeAgo: (date: Date) => string,
-	getMagnitude: (item: QuakeEvent) => string,
+	getMagnitude: (item: QuakeEvents) => string,
 	getColorBadge: (magnitude: number) => string | undefined
 }
 
 export type RegionPageProps = {
 	dark: boolean,
-	quake: QuakeEvent[],
+	quake: QuakeEvents[],
 	regions: string[],
 	timeAgo: (date: Date) => string,
-	getDepth: (item: QuakeEvent) => string,
-	getMagnitude: (item: QuakeEvent) => string,
+	getDepth: (item: QuakeEvents) => string,
+	getMagnitude: (item: QuakeEvents) => string,
 	getColorBadge: (magnitude: number) => string | undefined
 }
 
@@ -79,10 +79,10 @@ export type HeaderProps = {
 	toggleScreen: () => void
 }
 
-const { getEvents } = new Events();
+const { getData } = new EventsData();
 
 function App() {
-	const [events, setEvents] = useState<QuakeEvent[]>([]);
+	const [events, setEvents] = useState<QuakeEvents[]>([]);
 	const [dark, setDark] = useState<boolean>(false);
 
 	const regionKeywords: Record<string, string[]> = {
@@ -97,7 +97,7 @@ function App() {
 	const regions: string[] = ['Японія', 'Індонезія', 'Чилі', 'Туреччина', 'Нова Зеландія', 'Аляска'];
 
 	useEffect(() => {
-		getEvents().then((list: QuakeEvent[]): void => {
+		getData().then((list: QuakeEvents[]): void => {
 			const wantedEvents = list.filter(item => {
 				return regions.some(region => {
 					return regionKeywords[region].some(word => {
@@ -150,12 +150,12 @@ function App() {
 		return `${days} дн тому`;
 	}
 
-	const getDepth = (item: QuakeEvent): string => {
+	const getDepth = (item: QuakeEvents): string => {
 		const depth: string = `глибина ${Math.round(item.depth)} км`;
 		return depth;
 	}
 
-	const getMagnitude = (item: QuakeEvent): string => {
+	const getMagnitude = (item: QuakeEvents): string => {
 		const magnitude: string = `M ${Number(item.magnitude).toFixed(1)}`;
 		return magnitude;
 	}
