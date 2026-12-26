@@ -22,7 +22,8 @@ export type MapePageProps = {
 	timeAgo: (date: Date) => string,
 	getDepth: (item: QuakeEvents) => string,
 	getMagnitude: (item: QuakeEvents) => string,
-	getColorBadge: (magnitude: number) => string | undefined
+	getColorBadge: (magnitude: number) => string | undefined,
+	lastEvent: Date
 };
 
 export type EventPageProps = {
@@ -36,7 +37,8 @@ export type EventPageProps = {
 
 export type TimelinePageProps = {
 	dark: boolean,
-	quake: QuakeEvents[]
+	quake: QuakeEvents[],
+	lastEvent: Date
 }
 
 export type ComparePageProps = {
@@ -84,6 +86,7 @@ const { getData } = new EventsData();
 function App() {
 	const [events, setEvents] = useState<QuakeEvents[]>([]);
 	const [dark, setDark] = useState<boolean>(false);
+	const [lastEvent, setLastEvent] = useState<Date>(new Date());
 
 	const regionKeywords: Record<string, string[]> = {
         'Японія': ['japan'], 
@@ -135,8 +138,14 @@ function App() {
 		}
 	}, [dark])
 
+	useEffect(() => {
+		getData().then((item: any) => {
+			setLastEvent(item[0].time);
+		})
+	}, []);
+
 	const timeAgo = (date: Date): string => {
-		const minutes: number = Math.floor((Date.now() - date.getTime()) / 1000 / 60);
+		const minutes: number = Math.floor((lastEvent.getTime() - date.getTime()) / 1000 / 60);
 
 		if (minutes < 1) return "щойно";
 		if (minutes < 60) return `${minutes} хв тому`;
@@ -181,10 +190,12 @@ function App() {
 					timeAgo={timeAgo}
 					getDepth={getDepth}
 					getMagnitude={getMagnitude}
-					getColorBadge={getColorBadge}/>}/>
+					getColorBadge={getColorBadge}
+					lastEvent={lastEvent}/>}/>
 				<Route path="/timeline" element={<TimelinePage 
 					quake={events}
-					dark={dark}/>} />
+					dark={dark}
+					lastEvent={lastEvent}/>} />
 				<Route path="/compare" element={<ComparePage 
 					quake={events}
 					dark={dark}/>} />

@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import type { MapePageProps } from '../../App/App';
-import type { QuakeEvent } from '../../../Servers/Server';
+import type { QuakeEvents } from '../../../Servers/ExtraServer';
 
 import './MapPage.css';
 
@@ -12,7 +12,9 @@ const MapPage = ({
     getDepth, 
     getMagnitude, 
     getColorBadge,
-    dark}: MapePageProps) => {
+    dark,
+    lastEvent}: MapePageProps) => {
+
     const [filter, setFilter] = useState<string>('7 days');
     const [minMagnitude, setMinMagnitude] = useState<number>(4);
 
@@ -41,8 +43,8 @@ const MapPage = ({
     const active7: string | null = filter === '7 days' ? 'active' : null;
     const active30: string | null = filter === '30 days' ? 'active' : null;
 
-    const quakeEvents: QuakeEvent[] = quake.filter(item => {
-        const hours: number = Math.floor((Date.now() - item.time.getTime()) / 1000 / 60 / 60);
+    const quakeEvents: QuakeEvents[] = quake.filter(item => {
+        const hours: number = Math.floor((lastEvent.getTime() - item.time.getTime()) / 1000 / 60 / 60);
         const days: number = Math.floor(hours / 24);
 
         if (filter === '24 hours') return hours <= 24;
@@ -50,13 +52,13 @@ const MapPage = ({
         if (filter === '30 days') return days <= 30;
     });
 
-    const rangeEvents: QuakeEvent[] = quakeEvents.filter(item => {
+    const rangeEvents: QuakeEvents[] = quakeEvents.filter(item => {
         const value: number = Number(item.magnitude.toFixed(1));
 
         return value >= minMagnitude;
     })
 
-    const visibleEvents: QuakeEvent[] = rangeEvents.filter((item, i) => i < 7);
+    const visibleEvents: QuakeEvents [] = rangeEvents.filter((item, i) => i < 7);
 
     const eventElements: React.JSX.Element[] = visibleEvents.map(item => {
         return (

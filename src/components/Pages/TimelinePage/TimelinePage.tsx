@@ -1,12 +1,10 @@
 import { useState, useEffect } from 'react';
  
-import Events from '../../../Servers/Server';
-import type { QuakeEvent } from '../../../Servers/Server';
 import type { TimelinePageProps } from '../../App/App';
 
 import './TimelinePage.css';
 
-const TimelinePage = ({quake, dark}: TimelinePageProps) => {
+const TimelinePage = ({quake, dark, lastEvent}: TimelinePageProps) => {
     const [filter, setFilter] = useState<string>('7 days');
 
     const headingColor = dark ? {color: '#f1f5f9'} : {};
@@ -35,7 +33,7 @@ const TimelinePage = ({quake, dark}: TimelinePageProps) => {
 
         for (let i = 0; i < 30; i++) {
             const count: number = quake.filter(item => {
-                const days: number = Math.floor((Date.now() - item.time.getTime()) / 1000 / 60 / 60 / 24);
+                const days: number = Math.floor((lastEvent.getTime() - item.time.getTime()) / 1000 / 60 / 60 / 24);
 
                 return days === i;
             }).length;
